@@ -1631,7 +1631,7 @@ function gardenVisibility(m,mem,signs){
    const visible=[];
    for(const s of signs){
      const dx=s[0]-eye[0],dy=s[1]-eye[1],dz=s[2]-eye[2];
-     const dist=dx*s[3]-dz*s[5];
+     const dist=dx*s[5]-dz*s[3];
      if(dist<=0)continue;
      const d=dx*fwd[0]+dy*fwd[1]+dz*fwd[2],r=Math.hypot(s[6],s[7])*.5;
      if(d+r<0 || Math.abs(dx*side[0]+dz*side[2])>r+(d+r)/scale[0] ||
@@ -1656,6 +1656,7 @@ function gardenVisibility(m,mem,signs){
    return opacity;
  };
 }
+
 </script>
 <script>"use strict";
 async function createEngine(canvas,lightweight){
